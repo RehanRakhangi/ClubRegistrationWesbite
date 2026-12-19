@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Never-Ending Club Registration Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="queue" class="queue" role="dialog" aria-modal="true" aria-label="Waiting room">
+  <div class="q-card">
+    <div class="q-top">Bureau of Club Affairs &middot; Waiting room</div>
+    <div class="q-num" id="qNum">47</div>
+    <div class="q-sub">people ahead of you</div>
+    <div class="q-track" aria-hidden="true"><i id="qFill"></i></div>
+    <p class="q-msg" id="qMsg" aria-live="polite"></p>
+    <p class="q-eta">Estimated wait: <b id="qEta">3 minutes</b> (pending approval)</p>
+    <button id="qSkip" class="ghost">Skip the line</button>
+  </div>
+</div>
+<div id="app" inert>
+<div class="marq" aria-hidden="true"><div class="track"><span>NOW ENROLLING ✦ PLEASE REMAIN CALM ✦ THE SUBMIT BUTTON IS NOT FRIENDLY ✦ MEETINGS COULD HAVE BEEN EMAILS ✦ FREE BISCUIT (EXPIRED) ✦ NOW ENROLLING ✦ PLEASE REMAIN CALM ✦ THE SUBMIT BUTTON IS NOT FRIENDLY ✦ MEETINGS COULD HAVE BEEN EMAILS ✦ FREE BISCUIT (EXPIRED) ✦ NOW ENROLLING ✦ PLEASE REMAIN CALM ✦ THE SUBMIT BUTTON IS NOT FRIENDLY ✦ MEETINGS COULD HAVE BEEN EMAILS ✦ FREE BISCUIT (EXPIRED) ✦ </span><span>NOW ENROLLING ✦ PLEASE REMAIN CALM ✦ THE SUBMIT BUTTON IS NOT FRIENDLY ✦ MEETINGS COULD HAVE BEEN EMAILS ✦ FREE BISCUIT (EXPIRED) ✦ NOW ENROLLING ✦ PLEASE REMAIN CALM ✦ THE SUBMIT BUTTON IS NOT FRIENDLY ✦ MEETINGS COULD HAVE BEEN EMAILS ✦ FREE BISCUIT (EXPIRED) ✦ NOW ENROLLING ✦ PLEASE REMAIN CALM ✦ THE SUBMIT BUTTON IS NOT FRIENDLY ✦ MEETINGS COULD HAVE BEEN EMAILS ✦ FREE BISCUIT (EXPIRED) ✦ </span></div></div>
+<div class="wrap">
+  <header class="hud">
+    <div class="logo"><i>BCA</i> Club Portal</div>
+    <div class="gauge"><span>RAGE</span><div id="meter" role="img" aria-label="Rage meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="rageNum">0</b></div>
+    <div class="shelf" id="shelf" aria-label="Achievement badges"></div>
+    <button class="mini ghost" id="mute" aria-pressed="false">Notices: ON</button>
+  </header>
+  <div class="hero"><h1>Join a club. <span>Eventually.</span></h1>
+  <p class="sub">Signing up should take a minute. Bring patience, and maybe a snack.</p>
+  <div class="stamp" aria-hidden="true">Received</div></div>
+  <div class="warn" role="note"><b>PRIVACY WARNING</b>Do not enter real personal details or passwords. This is a demo registration portal. Nothing is stored on a server.</div>
+
+  <div id="main" class="grid">
+    <div class="card" id="formCard">
+      <div class="stepper" aria-hidden="true"><span class="pill on">1 Info</span><span class="pill">2 Preferences</span><span class="pill">3 Confirm</span></div>
+      <div class="stepname"><span id="stepTitle">Info</span><span id="stepOf">Step 3 of 2</span></div>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <div class="barlab">Progress: <b id="pct">100%</b> <span id="pctNote">complete (we checked)</span></div>
+
+      <!-- STEP 1 -->
+      <section id="s1">
+        <div class="field" data-l1="Enter your college mail" data-l2="Enter your phone number" data-h1="Hint: only emails from Mars are accepted." data-h2="Hint: phone numbers must be hummed, not typed.">
+          <label class="lab" for="email"></label><input type="text" id="email" placeholder="e.g. potato@mars.edu"><div class="hint"></div></div>
+        <div class="field" data-l1="Your full name" data-l2="Your pet's full name" data-h1="Hint: this field is for your middle name only." data-h2="Hint: fine, any name works. We are not your boss.">
+          <label class="lab" for="name"></label><input type="text" id="name" placeholder="Type a name"><div class="hint"></div></div>
+        <div class="field" data-l1="Roll number" data-l2="Favourite biscuit" data-h1="Hint: digits only. Letters count as digits." data-h2="Hint: Marie, Parle-G, or a strong opinion.">
+          <label class="lab" for="roll"></label><input type="text" id="roll" placeholder="Anything, really"><div class="hint"></div></div>
+        <div class="field" data-l1="Date of birth" data-l2="Siblings you wish you had" data-h1="Hint: write it in your height, in centimetres." data-h2="Hint: negative numbers are for brave people.">
+          <label class="lab" for="dob"></label><input type="text" id="dob" placeholder="Your shoe size"><div class="hint"></div></div>
+        <div class="field" data-l1="Favourite colour" data-l2="Your blood type (no, really)" data-h1="Hint: pick the colour your club is feeling today." data-h2="Hint: we will not check. We cannot check.">
+          <label class="lab" for="color"></label>
+          <select id="color"><option value="">Choose a colour</option><option>Red</option><option>Blue</option><option>Green</option><option>Yellow</option></select><div class="hint"></div></div>
+        <div class="nav"><span></span><button id="n1">Next: Preferences</button></div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="s2" class="hide">
+        <div class="field" data-l1="Pick your club" data-l2="Pick your rival club" data-h1="Hint: the club picks you. Choose anyway." data-h2="Hint: rivalry is only a feeling.">
+          <label class="lab" for="club"></label>
+          <select id="club"><option value="">Choose a club</option><option>Vertex Club (Gaming Club)</option><option>GDG Club (Coding Club)</option><option>Mac Club (Dance Club)</option><option>ECell (Startup Club)</option></select><div class="hint"></div></div>
+        <div class="field" id="fInt" data-l1="Your interests" data-l2="Your fears" data-h1="Hint: tick the things you are afraid of." data-h2="Hint: we call this self-discovery.">
+          <div class="lab"></div><div class="opts" id="ints"><label><input type="checkbox" value="Coding">Coding</label><label><input type="checkbox" value="Chess">Chess</label><label><input type="checkbox" value="Plants">Plants</label><label><input type="checkbox" value="Memes">Memes</label><label><input type="checkbox" value="Napping">Napping</label></div><div class="hint"></div></div>
+        <div class="field" id="fAv" data-l1="Your availability" data-l2="Days you will pretend to be busy" data-h1="Hint: tick the days you are definitely busy." data-h2="Hint: Fridays are suspiciously popular.">
+          <div class="lab"></div><div class="opts" id="avs"><label><input type="checkbox" value="Mon">Mon</label><label><input type="checkbox" value="Tue">Tue</label><label><input type="checkbox" value="Wed">Wed</label><label><input type="checkbox" value="Thu">Thu</label><label><input type="checkbox" value="Fri">Fri</label></div><div class="hint"></div></div>
+        <div class="field" id="fAg" data-l1="Terms and conditions" data-l2="Oath of loyalty (non-refundable)" data-h1="Hint: tick if you disagree with everything." data-h2="Hint: you have just agreed to several things at once.">
+          <div class="lab"></div><div class="opts"><label><input type="checkbox" id="agree">I have complained about a college event I never attended.</label><label><input type="checkbox" id="agree2">I accept that the committee's decisions are final.</label><label><input type="checkbox" id="agree3">I will reply to club messages within 60 seconds.</label></div><div class="hint"></div></div>
+        <div class="nav"><button class="ghost" id="b2">Back</button><button id="n2">Next: Confirmation</button></div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="s3" class="hide">
+        <ul class="sum" id="sum"></ul>
+        <p>Almost there. Catch the Submit button when it calms down.</p>
+        <div class="arena" id="arena"><button id="sub">Submit</button></div>
+        <div class="dodges" id="dodgeInfo">Dodges left: 5</div>
+        <div class="nav"><button class="ghost" id="b3">Back</button><span></span></div>
+      </section>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Club Registration Rules <span class="count" id="cnt">0/6</span></h2>
+        <div id="rules"></div>
+      </div>
+      <div class="pass" id="pass">
+        <div class="pass-head"><span>CLUB PASS</span><span>DEMO ONLY</span></div>
+        <div class="pass-body"><div class="avatar" id="pAv">?</div>
+          <div><div class="club" id="pClub">NO CLUB YET</div><div class="who" id="pWho">Unnamed applicant</div></div></div>
+        <span class="status" id="pStat">CLUB COMMITTEE IS CONFUSED</span>
+        <div class="pass-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="committee" class="hide">
+    <span class="kick">HEARING NO. 7 OF 7</span>
+    <h2 class="big-h" id="cTitle">The Committee is deliberating</h2>
+    <div class="bench">
+      <div class="member"><div class="seat">🎩</div><b>Chair Biscuit</b><small>Chairperson</small><div class="vote" aria-live="polite">Deliberating...</div></div>
+      <div class="member"><div class="seat">🪑</div><b>Treasurer Nobody</b><small>Position vacant</small><div class="vote" aria-live="polite">Deliberating...</div></div>
+      <div class="member"><div class="seat">🍪</div><b>Secretary of Snacks</b><small>Keeper of minutes</small><div class="vote" aria-live="polite">Deliberating...</div></div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <div id="appealBox" class="hide">
+      <h3>File an appeal</h3><p>Choose your strongest argument.</p>
+      <div class="opts">
+        <label><input type="radio" name="ap" value="I waited in your queue." checked>I waited in your queue.</label>
+        <label><input type="radio" name="ap" value="I chased your button five times.">I chased your button five times.</label>
+        <label><input type="radio" name="ap" value="My enthusiasm for biscuits is exemplary.">My enthusiasm for biscuits is exemplary.</label>
+      </div>
+      <button id="appealBtn" class="red">Submit appeal</button>
+    </div>
+    <div style="margin-top:20px"><button id="toReceipt" class="hide">Collect receipt</button></div>
+  </section>
+
+  <div id="done" class="hide">
+    <div class="receipt">
+      <h2>REGISTRATION APPROVED!</h2>
+      <p style="text-align:center">The Committee of Chairs (3 chairs, 0 humans)</p>
+      <hr>
+      <p>Receipt no: <b id="rid"></b></p>
+      <p>Member: <b id="rName"></b></p>
+      <p>Club: <b id="rClub"></b></p>
+      <p>Patience level: <b id="rPat">Monk</b></p>
+      <hr>
+      <div style="text-align:center"><div class="stamp">APPROVED (PROBABLY)</div></div>
+      <p>🍪 Free biscuit: expired in 1987</p>
+      <p>📧 This receipt could have been an email.</p>
+      <p>🪑 Your seat: the third chair from the left, if it is still there.</p>
+      <p>🐟 Dress code: one sock, unmatched.</p>
+      <p>🏆 You dodged a button 5 times. That counts as cardio.</p>
+      <div class="barcode"></div>
+      <p style="text-align:center;font-size:.8rem">Demo only. Nothing was saved anywhere.</p>
+    </div>
+    <section id="report">
+      <span class="kick">DEPARTMENT OF MILD CONCERN</span>
+      <h2 class="rp-title" id="rpTitle"></h2>
+      <p class="rp-desc" id="rpDesc"></p>
+      <div class="stats" id="stats"></div>
+      <div class="card"><h2>Trait breakdown</h2><div id="traits"></div></div>
+      <div class="rx" id="rpRx"></div>
+      <h2 class="big-h" style="font-size:1.6rem;margin:30px 0 4px">Badges earned</h2>
+      <div class="earned" id="earned"></div>
+      <h2 class="big-h" style="font-size:1.6rem;margin:30px 0 14px">Your shareable result card</h2>
+      <div class="share">
+        <canvas id="card" width="1080" height="1350" role="img" aria-label="Your result card"></canvas>
+        <div><p>Show off your suffering. The card shows no name and no personal data, only your type, scores and badges.</p>
+        <div class="btns"><button id="dl">Download PNG</button><button id="cp" class="ghost">Copy text</button><button id="sh" class="ghost hide">Share</button></div>
+        <p style="font-family:var(--mono);font-size:.74rem;color:var(--mute);margin-top:18px">For fun only. This is not a real psychological assessment.</p></div>
+      </div>
+    </section>
+    <div class="again"><button id="again">Register again (why would you)</button></div>
+  </div>
+</div>
+
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
