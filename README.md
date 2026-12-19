@@ -14,7 +14,7 @@ What should be a simple registration process becomes an entertaining journey fil
 
 🚀 **[Visit the Website](https://clubregistrationwebsite.vercel.app/)**
 
-💻 **[GitHub Repository]([https://github.com/RehanRakhangi/ClubRegistrationWebsite](https://github.com/RehanRakhangi/ClubRegistrationWesbite/tree/main))**
+💻 **[GitHub Repository](https://github.com/RehanRakhangi/ClubRegistrationWesbite/tree/main)**
 
 ---
 
